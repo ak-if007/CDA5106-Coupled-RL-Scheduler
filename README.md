@@ -67,7 +67,6 @@ run_isolated_ablations.py         Admission-only and allocation-only evaluation
 simulator/                        Simulation core, benchmark scenario, tests, 72-job input
 evaluation/                       Reproducible results (per seed and summary)
 figures/                          Three report figures
-report/Project2_Report.pdf        Project report
 ```
 
 The report contains experimental methodology, controller equations, and additional discussion of limitations. The scripts do not require the PDF or figure files to run.
