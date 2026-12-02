@@ -16,3 +16,4 @@ evaluation/*_inprogress*.csv
 # Local environments
 .venv/
 venv/
+report/
