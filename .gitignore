@@ -1,0 +1,18 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Temporary outputs
+*.log
+*.aux
+*.out
+.DS_Store
+.cache/
+evaluation/*_smoke.csv
+evaluation/*_inprogress*.csv
+
+# Local environments
+.venv/
+venv/

@@ -1,0 +1,5 @@
+workload,controller,n_rotations,accepted_throughput_traj_per_s,mean_accepted_policy_age_versions,accepted_lag_le1_pct,mean_worker_migrations
+mixed_stage,admission_only,10,11.414584,0.972136,93.5412,0.0
+mixed_stage,allocation_only,10,10.222708,1.716485,27.8194,1.1
+original_alternating,admission_only,10,23.791406,0.999119,88.29381,0.0
+original_alternating,allocation_only,10,25.795938,0.820897,92.64714,4.0

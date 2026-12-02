@@ -1,0 +1,9 @@
+workload,policy,n_rotations,accepted_throughput_traj_per_s,mean_accepted_policy_age_versions,accepted_lag_le1_pct,mean_per_run_p95_lag_versions,mean_per_run_p95_queue_wait_s,mean_per_run_p95_launch_to_check_s,mean_worker_migrations,p95_lag_le1_rotation_count
+original_alternating,Static 2R/6T,10,16.752187,0.499981,99.98882,1.0,0.0,0.62,0,10
+original_alternating,Static 4R/4T,10,23.832499,3.62507,9.88155,4.0,0.3525,0.62,0,0
+original_alternating,Static 6R/2T,10,14.707809,3.29237,13.36704,4.0,0.8331,0.92,0,0
+original_alternating,Coupled planner,10,25.712032,0.777798,94.62378,1.6,0.0019,0.755,4,4
+mixed_stage,Static 2R/6T,10,14.072916,3.561524,11.55291,4.0,0.6286,0.7238,0,0
+mixed_stage,Static 4R/4T,10,11.464376,3.182302,22.36822,4.0,1.0689,1.139,0,0
+mixed_stage,Static 6R/2T,10,8.820834,2.706966,24.37172,4.0,2.2747,2.3385,0,0
+mixed_stage,Coupled planner,10,15.286875,0.603429,96.73741,1.0,0.0413,0.855,8,10

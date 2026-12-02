@@ -1,0 +1,39 @@
+{
+  "benchmark_id": "agentic_reasoning_vs_multiepoch_optimization_v1",
+  "purpose": "Explore a plausible post-training stage-mix shift; synthetic service-time assumptions, NOT hardware measurements",
+  "source_trace": "lab3_original/rollout_jobs.json",
+  "source_selection": "deterministic rotation of 72 supplied jobs; repeat while saturated",
+  "total_workers": 8,
+  "policy_update_every_accepted": 4,
+  "max_staleness_versions": 4,
+  "switch_cost_ms": 2000,
+  "phase_duration_s": 120,
+  "warmup_cycles": 1,
+  "measurement_cycles": 2,
+  "phases": [
+    {
+      "name": "long_horizon_agentic_rollout",
+      "description": "Long multi-turn rollout/tool wait, single compact update; generation is the constrained stage",
+      "rollout_duration_multiplier": 4.5,
+      "trainer_service_ms": 90
+    },
+    {
+      "name": "short_rollout_heavy_optimization",
+      "description": "Brief completions with additional optimizer passes/full-context batches; training is the constrained stage",
+      "rollout_duration_multiplier": 0.42,
+      "trainer_service_ms": 240
+    }
+  ],
+  "calibration_seed": 101,
+  "evaluation_seeds": [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035],
+  "static_candidate_rollout_workers": [1, 2, 3, 4, 5, 6, 7],
+  "static_candidate_outstanding_caps": [null, 2, 4, 6, 8, 12, 16],
+  "joint_initial_rollout_workers": 4,
+  "joint_profiles": {
+    "balanced": {"freshness_weight": 1.4},
+    "freshness_focused": {"freshness_weight": 1.9}
+  },
+  "evaluation_primary_metric": "accepted_per_s",
+  "evaluation_secondary_metrics": ["accepted_lag_le1_pct", "p95_lag_accepted", "p95_queue_wait_s", "wasted_rollout_pct", "migration_count"],
+  "caveats": ["Synthetic service-time proxies; no actual LLM training", "Trainer work varies by phase via job type, not by future knowledge", "Workers are assumed interchangeable with 2s migration overhead", "Evaluation seeds rotate one 72-job source and are not independent workload distributions"]
+}
