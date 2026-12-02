@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Coupled Rollout Admission and Resource Allocation for Asynchronous RL
 
 A CPU-only discrete-event simulator for evaluating a joint controller that adapts:
@@ -73,4 +73,4 @@ report/Project2_Report.pdf        Project report
 The report contains experimental methodology, controller equations, and additional discussion of limitations. The scripts do not require the PDF or figure files to run.
 =======
 # CDA5106-Coupled-RL-Scheduler
->>>>>>> ea8910d2b6bb43ec061857bc313353f8082aab59
+
